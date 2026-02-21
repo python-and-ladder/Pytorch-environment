@@ -1,0 +1,30 @@
+// PyTorch dev container. See https://aka.ms/devcontainer.json
+{
+	"name": "PyTorch",
+	"image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+	"features": {
+		"ghcr.io/devcontainers/features/git": "latest",
+		"ghcr.io/devcontainers/features/common-utils": "latest"
+	},
+
+	"forwardPorts": [6006, 8888],
+
+	"postCreateCommand": "pip install --no-cache-dir torch torchvision torchaudio",
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.vscode-pylance",
+				"ms-toolsai.jupyter"
+			],
+			"settings": {
+				"python.defaultInterpreterPath": "/usr/local/bin/python",
+				"python.terminal.activateEnvironment": true
+			}
+		}
+	},
+
+	"remoteUser": "vscode"
+}
